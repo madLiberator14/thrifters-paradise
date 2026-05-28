@@ -10,10 +10,10 @@ const products = [
     sold: false,
     stock: 4,
     variants: [
-      { id: "1a", label: "Grey", image: "/socks1.jpeg" },
-      { id: "1b", label: "Black", image: "/socks1.jpeg" },
-      { id: "1c", label: "Pink", image: "/socks1.jpeg" },
-      { id: "1d", label: "Navy", image: "/socks1.jpeg" },
+      { id: "1a", label: "B/R", image: "/socks1.jpeg" },
+      { id: "1b", label: "W/R", image: "/socks2.jpeg" },
+      { id: "1c", label: "W/B", image: "/socks3.jpeg" },
+      { id: "1d", label: "B/G", image: "/socks4.jpeg" },
     ],
   },
   {
