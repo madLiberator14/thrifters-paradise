@@ -38,9 +38,10 @@ export default function CartPage() {
 									<div key={item.cartKey || `${item.id}:${item.selectedVariant?.id || item.id}`} className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl shadow-black/20">
 										<div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 											<div className="flex items-center gap-4">
-												<div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-3xl"><Image src={item.image} alt={item.name} fill sizes="96px" className="object-cover" /></div>
+												<div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-3xl"><Image src={item.selectedVariant?.image || item.image} alt={item.name} fill sizes="96px" className="object-cover" /></div>
 												<div>
 													<h2 className="text-xl font-semibold">{item.name}</h2>
+													{item.selectedVariant?.label && <p className="text-sm text-gray-400">{item.selectedVariant.label}</p>}
 													<p className="text-purple-300 mt-1">{item.priceText}</p>
 												</div>
 											</div>

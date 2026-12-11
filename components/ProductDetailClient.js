@@ -93,7 +93,16 @@ export default function ProductDetailClient({ product }) {
                           : "border-white/10 bg-white/5 text-gray-300 hover:bg-white/10"
                       }`}
                     >
-                      {variant.label}
+                      <span className="inline-flex items-center gap-2">
+                        {variant.color && (
+                          <span
+                            aria-hidden="true"
+                            className="h-3 w-3 rounded-full border border-white/30"
+                            style={{ backgroundColor: variant.color }}
+                          />
+                        )}
+                        {variant.label}
+                      </span>
                     </button>
                   ))}
                 </div>
