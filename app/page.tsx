@@ -1,11 +1,8 @@
-"use client";
-import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import FeaturedProducts from "@/components/FeaturedProducts";
 import products from "@/data/products";
-
-const Hero = dynamic(() => import("@/components/Hero"), { ssr: false });
-const FeaturedProducts = dynamic(() => import("@/components/FeaturedProducts"), { ssr: false });
 
 export default function Home() {
   return (

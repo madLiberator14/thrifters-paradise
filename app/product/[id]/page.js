@@ -37,7 +37,7 @@ export default async function ProductDetailPage({ params }) {
   return (
     <main className="bg-black text-white min-h-screen">
       <Navbar />
-      <ProductDetailClient product={product} />
+      <ProductDetailClient key={product.id} product={product} />
       <Footer />
       <WhatsAppButton />
     </main>

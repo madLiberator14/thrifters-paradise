@@ -1,3 +1,18 @@
+/**
+ * @typedef {Object} Product
+ * @property {number} id
+ * @property {string} name
+ * @property {number} price
+ * @property {string} priceText
+ * @property {string} image
+ * @property {string} category
+ * @property {string} description
+ * @property {boolean} sold
+ * @property {number} stock
+ * @property {{ id: string, label: string, image: string }[]} variants
+ */
+
+/** @type {Product[]} */
 const products = [
   {
     id: 1,
@@ -54,7 +69,7 @@ const products = [
     id: 4,
     name: "Cozy Knit Cardigan",
     price: 999,
-    priceText: "₹999",
+    priceText: "P999",
     image: "/socks1.jpeg",
     category: "Knitwear",
     description: "Chunky knit cardigan with a soft, pre-loved texture.",
@@ -71,7 +86,7 @@ const products = [
     id: 5,
     name: "Retro Leather Jacket",
     price: 1899,
-    priceText: "₹1,899",
+    priceText: "P1,899",
     image: "/socks1.jpeg",
     category: "Outerwear",
     description: "A statement leather jacket with vintage details and bold style.",
@@ -88,7 +103,7 @@ const products = [
     id: 6,
     name: "Everyday Street Hoodie",
     price: 1199,
-    priceText: "₹1,199",
+    priceText: "P1,199",
     image: "/socks1.jpeg",
     category: "Hoodies",
     description: "A soft, oversized hoodie perfect for everyday layering.",

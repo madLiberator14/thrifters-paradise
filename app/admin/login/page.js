@@ -1,9 +1,38 @@
 "use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export default function AdminLoginPage() {
+	const router = useRouter();
+	const [submitting, setSubmitting] = useState(false);
+	const [error, setError] = useState("");
+
+	async function handleSubmit(event) {
+		event.preventDefault();
+		setSubmitting(true);
+		setError("");
+		const form = new FormData(event.currentTarget);
+
+		try {
+			const response = await fetch("/api/admin/login", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
+			});
+			const result = await response.json();
+			if (!response.ok) throw new Error(result.error || "Sign-in failed");
+			router.push("/admin");
+			router.refresh();
+		} catch (requestError) {
+			setError(requestError.message);
+		} finally {
+			setSubmitting(false);
+		}
+	}
+
 	return (
 		<main className="bg-black text-white min-h-screen">
 			<Navbar />
@@ -12,18 +41,18 @@ export default function AdminLoginPage() {
 					<div className="rounded-3xl border border-white/10 bg-white/5 p-10 shadow-xl shadow-black/30">
 						<p className="text-sm uppercase tracking-[0.3em] text-purple-400">Administrator</p>
 						<h1 className="mt-4 text-4xl font-bold">Admin Login</h1>
-						<p className="mt-4 text-gray-300">Enter your credentials to access the admin area.</p>
-						<form className="mt-10 grid gap-6">
+						<form onSubmit={handleSubmit} className="mt-10 grid gap-6">
 							<label className="space-y-2 text-sm text-gray-200">
 								Email address
-								<input type="email" placeholder="admin@thrifters.com" className="w-full rounded-2xl border border-white/10 bg-black/80 px-4 py-3 text-white outline-none transition focus:border-purple-400" />
+								<input name="email" type="email" required autoComplete="username" placeholder="Administrator email" className="w-full rounded-2xl border border-white/10 bg-black/80 px-4 py-3 text-white outline-none transition focus:border-purple-400" />
 							</label>
 							<label className="space-y-2 text-sm text-gray-200">
 								Password
-								<input type="password" placeholder="••••••••" className="w-full rounded-2xl border border-white/10 bg-black/80 px-4 py-3 text-white outline-none transition focus:border-purple-400" />
+								<input name="password" type="password" required autoComplete="current-password" className="w-full rounded-2xl border border-white/10 bg-black/80 px-4 py-3 text-white outline-none transition focus:border-purple-400" />
 							</label>
-							<button type="submit" className="inline-flex items-center justify-center rounded-full bg-purple-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-purple-600">
-								Sign in
+							{error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+							<button type="submit" disabled={submitting} className="inline-flex items-center justify-center rounded-full bg-purple-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-purple-600 disabled:cursor-not-allowed disabled:bg-gray-700">
+								{submitting ? "Signing in..." : "Sign in"}
 							</button>
 						</form>
 						<p className="mt-6 text-sm text-gray-500">

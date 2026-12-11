@@ -5,7 +5,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import products from "@/data/products";
 
 export default function NewArrivalsPage() {
-  // For now treat products as new arrivals; you can flag items in the data later
+  // The collection is currently served from the shared product catalog.
   return (
     <main className="bg-black text-white min-h-screen">
       <Navbar />

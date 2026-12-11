@@ -1,29 +1,67 @@
 "use client";
-import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export default function AdminPage() {
+	const router = useRouter();
+	const [orders, setOrders] = useState([]);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState("");
+
+	useEffect(() => {
+		fetch("/api/orders")
+			.then(async (response) => {
+				const result = await response.json();
+				if (!response.ok) throw new Error(result.error || "Could not load orders");
+				setOrders(result);
+			})
+			.catch((requestError) => setError(requestError.message))
+			.finally(() => setLoading(false));
+	}, []);
+
+	async function handleLogout() {
+		await fetch("/api/admin/logout", { method: "POST" });
+		router.push("/admin/login");
+		router.refresh();
+	}
+
 	return (
 		<main className="bg-black text-white min-h-screen">
 			<Navbar />
 			<section className="pt-28 pb-20 px-4">
-				<div className="max-w-5xl mx-auto">
-					<div className="rounded-3xl border border-white/10 bg-white/5 p-10 shadow-xl shadow-black/30">
-						<p className="text-sm uppercase tracking-[0.3em] text-purple-400">Admin</p>
-						<h1 className="mt-4 text-5xl font-bold">Admin dashboard</h1>
-						<p className="mt-6 text-gray-300 leading-relaxed">
-							Manage products, orders, and customer activity in one place.
-						</p>
-						<div className="mt-10 flex flex-col gap-4 md:flex-row">
-							<Link href="/admin/login" className="inline-flex items-center justify-center rounded-full bg-purple-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-purple-600">
-								Sign in to admin
-							</Link>
-							<Link href="/shop" className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-purple-400">
-								View storefront
-							</Link>
+				<div className="max-w-6xl mx-auto">
+					<div className="flex items-center justify-between gap-4">
+						<div>
+							<p className="text-sm uppercase tracking-[0.3em] text-purple-400">Admin</p>
+							<h1 className="mt-4 text-5xl font-bold">Order dashboard</h1>
 						</div>
+						<button type="button" onClick={handleLogout} className="rounded-full border border-white/10 px-5 py-3 text-sm font-semibold hover:border-purple-400">Sign out</button>
 					</div>
+					{loading ? (
+						<p className="mt-10 text-gray-400">Loading orders...</p>
+					) : error ? (
+						<p role="alert" className="mt-10 text-red-300">{error}</p>
+					) : orders.length === 0 ? (
+						<p className="mt-10 rounded-3xl border border-white/10 bg-white/5 p-8 text-gray-300">No orders yet.</p>
+					) : (
+						<div className="mt-10 grid gap-6">
+							{orders.map((order) => (
+								<article key={order.id} className="rounded-3xl border border-white/10 bg-white/5 p-6">
+									<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+										<h2 className="text-xl font-semibold">{order.id}</h2>
+										<span className="text-sm text-purple-300">P{order.total}</span>
+									</div>
+									<p className="mt-3 text-gray-300">{order.customer.fullName} · {order.customer.email} · {order.customer.phone}</p>
+									<p className="mt-1 text-sm text-gray-400">{order.customer.address}, {order.customer.city}</p>
+									<ul className="mt-4 space-y-1 text-sm text-gray-300">
+										{order.items.map((item) => <li key={item.cartKey}>{item.quantity} × {item.name}{item.variant ? ` — ${item.variant}` : ""}</li>)}
+									</ul>
+								</article>
+							))}
+						</div>
+					)}
 				</div>
 			</section>
 			<Footer />

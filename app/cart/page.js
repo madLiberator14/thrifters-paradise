@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -34,30 +35,30 @@ export default function CartPage() {
 						<div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
 							<div className="space-y-6">
 								{items.map((item) => (
-									<div key={item.id} className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl shadow-black/20">
+									<div key={item.cartKey || `${item.id}:${item.selectedVariant?.id || item.id}`} className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl shadow-black/20">
 										<div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 											<div className="flex items-center gap-4">
-												<img src={item.image} alt={item.name} className="h-24 w-24 rounded-3xl object-cover" />
+												<div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-3xl"><Image src={item.image} alt={item.name} fill sizes="96px" className="object-cover" /></div>
 												<div>
 													<h2 className="text-xl font-semibold">{item.name}</h2>
 													<p className="text-purple-300 mt-1">{item.priceText}</p>
 												</div>
 											</div>
 											<div className="flex items-center gap-3">
-												<button type="button" onClick={() => updateQuantity(item.id, item.quantity - 1)} className="rounded-full border border-white/10 px-3 py-2 text-white/90 hover:border-purple-400">
+												<button type="button" onClick={() => updateQuantity(item.cartKey, item.quantity - 1)} className="rounded-full border border-white/10 px-3 py-2 text-white/90 hover:border-purple-400">
 													-
 												</button>
 												<span className="min-w-[2rem] text-center text-white">{item.quantity}</span>
-												<button type="button" onClick={() => updateQuantity(item.id, item.quantity + 1)} className="rounded-full border border-white/10 px-3 py-2 text-white/90 hover:border-purple-400">
+												<button type="button" onClick={() => updateQuantity(item.cartKey, item.quantity + 1)} className="rounded-full border border-white/10 px-3 py-2 text-white/90 hover:border-purple-400">
 													+
 												</button>
 											</div>
 										</div>
 										<div className="mt-4 flex items-center justify-between text-gray-300">
 											<span>Subtotal</span>
-											<span className="font-semibold">₹{item.price * item.quantity}</span>
+											<span className="font-semibold">P{item.price * item.quantity}</span>
 										</div>
-										<button type="button" onClick={() => removeItem(item.id)} className="mt-4 rounded-full bg-red-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-600">
+										<button type="button" onClick={() => removeItem(item.cartKey)} className="mt-4 rounded-full bg-red-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-600">
 											Remove
 										</button>
 									</div>
@@ -72,7 +73,7 @@ export default function CartPage() {
 									</div>
 									<div className="flex items-center justify-between">
 										<span>Total</span>
-										<span className="font-semibold">₹{total}</span>
+										<span className="font-semibold">P{total}</span>
 									</div>
 								</div>
 								<Link href="/checkout" className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-purple-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-purple-600">
