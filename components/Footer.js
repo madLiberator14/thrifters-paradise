@@ -27,23 +27,25 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div>
+        <div className="min-w-0">
           <h4 className="font-semibold mb-4">Contact</h4>
           <ul className="space-y-2 text-gray-400">
             <li>
-              <a href={`mailto:${SITE.email}`} className={`flex items-center gap-2 ${linkClass}`}>
-                <Mail size={16} aria-hidden="true" /> {SITE.email}
+              <a href={`mailto:${SITE.email}`} className={`flex min-w-0 items-center gap-2 ${linkClass}`}>
+                <Mail size={16} className="shrink-0" aria-hidden="true" />
+                <span className="min-w-0 break-all">{SITE.email}</span>
               </a>
             </li>
             <li>
-              <a href={`tel:+${SITE.phoneDigits}`} className={`flex items-center gap-2 ${linkClass}`}>
-                <Phone size={16} aria-hidden="true" /> {SITE.phoneDisplay}
+              <a href={`tel:+${SITE.phoneDigits}`} className={`flex min-w-0 items-center gap-2 ${linkClass}`}>
+                <Phone size={16} className="shrink-0" aria-hidden="true" />
+                <span>{SITE.phoneDisplay}</span>
               </a>
             </li>
           </ul>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <h4 className="font-semibold mb-4">Follow Us</h4>
           <a
             href={`https://instagram.com/${SITE.instagramHandle}`}
