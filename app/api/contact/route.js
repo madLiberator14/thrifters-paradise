@@ -1,4 +1,12 @@
-import { createMessage } from "@/lib/store";
+import { createMessage, listMessages } from "@/lib/store";
+import { ADMIN_SESSION_COOKIE, isValidAdminSession } from "@/lib/admin-session";
+
+export async function GET(request) {
+  if (!isValidAdminSession(request.cookies.get(ADMIN_SESSION_COOKIE)?.value)) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  return Response.json(await listMessages());
+}
 
 export async function POST(request) {
   const body = await request.json().catch(() => null);

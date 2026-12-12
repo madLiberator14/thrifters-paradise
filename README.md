@@ -32,4 +32,13 @@ Admin sign-in is disabled until all three values are configured. Never commit `.
 - `npm run lint` - run ESLint
 - `npm run build` - create a production build
 
-Orders and contact messages are stored as JSON under `data/`. This is suitable only for local development; use a persistent database and a managed authentication provider when deploying to serverless hosting.
+Orders and contact messages use local JSON files during development unless `DATABASE_URL` is set. Production requires `DATABASE_URL` and stores records in Neon Postgres; the database table is created automatically. The admin dashboard displays both orders and contact messages, and the contact-message API requires an authenticated admin session for reads.
+
+## Deploying to Vercel
+
+1. Import this GitHub repository into a Vercel project and keep the default Next.js build and output settings.
+2. Create a Neon Postgres database and add its connection string as the `DATABASE_URL` environment variable in Vercel.
+3. Add `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET` in Vercel. Use a unique, strong password and secret; never commit them or share them in chat.
+4. Redeploy after setting the environment variables. The public contact form and checkout save records to Neon, and the admin dashboard is available at `/admin`.
+
+The local JSON files are not copied to the hosted database. Keep `DATABASE_URL` and all admin values private.
